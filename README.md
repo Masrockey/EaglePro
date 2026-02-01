@@ -6,6 +6,40 @@ A Fresh Installation of Laravel React Starter Kit with a Custom CRUD Resource Ge
 
 A Powerful Custom Artisan Command to accelerate development for **Laravel React Starter Kit**. This tool automates the creation of full CRUD resources with modal-based forms and dynamic routing.
 
+## 📦 Installation
+
+To get started with this starter kit:
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Masrockey/EaglePro.git
+
+# 2. Navigate to project directory
+cd EaglePro
+
+# 3. Install PHP dependencies
+composer install
+
+# 4. Install Node dependencies
+npm install
+
+# 5. Setup Environment file
+cp .env.example .env
+
+# 6. Generate Application Key
+php artisan key:generate
+
+# 7. Run Migrations (Set up your database in .env first)
+php artisan migrate
+
+# 8. Build Assets
+npm run build
+
+# 9. Start Server
+composer run dev
+```
+
+
 ## 🚀 Features
 
 -   **Full Stack Scaffolding**: Generates Model, Migration, Controller, and React Pages in one command.
