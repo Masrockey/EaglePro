@@ -1,0 +1,39 @@
+import { FormEventHandler } from 'react';
+import { useForm } from '@inertiajs/react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
+interface EditProps {
+    model: {
+        id: number;
+        [key: string]: any;
+    };
+    onSuccess?: () => void;
+}
+
+export default function Edit({ model, onSuccess }: EditProps) {
+    const { data, setData, put, processing, errors } = useForm({
+        ...model,
+    });
+
+    const handleSubmit: FormEventHandler = (e) => {
+        e.preventDefault();
+        put(`/{{ modelPluralVariable }}/${model.id}`, {
+            onSuccess: () => {
+                onSuccess?.();
+            },
+        });
+    };
+
+    return (
+        <form onSubmit={handleSubmit} className="space-y-6">
+            {{ formFields }}
+            <div className="flex justify-end gap-4">
+                <Button type="submit" disabled={processing}>
+                    Update {{ model }}
+                </Button>
+            </div>
+        </form>
+    );
+}

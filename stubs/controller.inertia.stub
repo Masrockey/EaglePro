@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\{{ model }};
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+
+class {{ class }} extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        return Inertia::render('{{ modelPlural }}/Index', [
+            'variable_data' => {{ model }}::paginate(10),
+        ]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return Inertia::render('{{ modelPlural }}/Create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+{{ validationRules }}
+        ]);
+
+        {{ model }}::create($validated);
+
+        return to_route('{{ modelPluralVariable }}.index');
+    }
+
+    {{ showMethod }}
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit({{ model }} ${{ modelVariable }})
+    {
+        return Inertia::render('{{ modelPlural }}/Edit', [
+            'model' => ${{ modelVariable }},
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, {{ model }} ${{ modelVariable }})
+    {
+        $validated = $request->validate([
+{{ validationRules }}
+        ]);
+
+        ${{ modelVariable }}->update($validated);
+
+        return to_route('{{ modelPluralVariable }}.index');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy({{ model }} ${{ modelVariable }})
+    {
+        ${{ modelVariable }}->delete();
+
+        return to_route('{{ modelPluralVariable }}.index');
+    }
+}
